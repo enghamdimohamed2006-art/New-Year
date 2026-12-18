@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#190d13">
+  <title>Happy New Year Haneen ❣️</title>
+  <style>
+    :root {
+      --bg: #190d13;
+      --bg-soft: #26131d;
+      --wine: #541d32;
+      --wine-light: #7b3049;
+      --gold: #d8b477;
+      --gold-light: #f1d9a9;
+      --cream: #f7eee3;
+      --muted: #c9b8b7;
+      --line: rgba(216,180,119,.25);
+      --shadow: 0 24px 80px rgba(0,0,0,.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh; min-height: 100dvh;
+      overflow-x: hidden; -webkit-text-size-adjust: 100%;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(123,48,73,.22), transparent 55%),
+        radial-gradient(ellipse at 90% 85%, rgba(216,180,119,.07), transparent 35%),
+        var(--bg);
+      color: var(--cream);
+      font-family: Tahoma, Arial, sans-serif;
+    }
+    button { font: inherit; }
+    [hidden] { display: none !important; }
+    .stars-bg, .confetti-layer {
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; overflow: hidden; z-index: 0;
+    }
+    .stars-bg span {
+      position: absolute; width: 2px; height: 2px; border-radius: 50%;
+      background: var(--gold-light); opacity: .55;
+      animation: twinkle 3s ease-in-out infinite alternate;
+    }
+    @keyframes twinkle { from { opacity: .18; transform: scale(.7); } to { opacity: .9; transform: scale(1.5); } }
+    .app { position: relative; z-index: 1; min-height: 100vh; min-height: 100dvh; }
+    .screen {
+      display: none; min-height: 100vh; min-height: 100dvh; width: 100%;
+      padding: 88px 20px 42px; align-items: center; justify-content: center;
+      text-align: center; animation: screenIn .8s ease both;
+    }
+    .screen.active { display: flex; }
+    @keyframes screenIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+    .content { width: min(720px, 100%); margin: auto; }
+    .eyebrow {
+      color: var(--gold); font-size: .78rem; letter-spacing: 3px;
+      text-transform: uppercase; margin-bottom: 18px;
+    }
+    h1, h2 { color: var(--gold-light); font-weight: 500; line-height: 1.5; }
+    h1 { font-size: clamp(2rem, 7vw, 4rem); }
+    h2 { font-size: clamp(1.65rem, 5vw, 2.7rem); margin-bottom: 18px; }
+    p { color: var(--muted); line-height: 2.1; font-size: 1rem; }
+    .lead { max-width: 560px; margin: 14px auto 28px; }
+    .gold-text { color: var(--gold-light); }
+    .small-note { color: #a99191; font-size: .82rem; margin-top: 18px; }
+    .primary-btn, .soft-btn {
+      border: 1px solid var(--gold); border-radius: 999px; padding: 13px 28px;
+      color: var(--bg); background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      cursor: pointer; transition: .25s ease; box-shadow: 0 8px 28px rgba(216,180,119,.12);
+    }
+    .primary-btn:hover, .soft-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(216,180,119,.22); }
+    .soft-btn {
+      background: transparent; color: var(--gold-light); box-shadow: none;
+      margin: 8px 5px 0;
+    }
+    .soft-btn:hover { background: rgba(216,180,119,.09); }
+    .envelope-wrap { margin: 35px auto 25px; width: 220px; height: 150px; position: relative; cursor: pointer; perspective: 700px; }
+    .envelope {
+      position: absolute; top: 20px; right: 0; bottom: 0; left: 0; background: #713047; border-radius: 8px;
+      box-shadow: var(--shadow); overflow: hidden;
+    }
+    .envelope:before, .envelope:after, .env-bottom { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; }
+    .envelope:before { background: #8a4057; clip-path: polygon(0 0, 52% 56%, 0 100%); }
+    .envelope:after { background: #5b2138; clip-path: polygon(100% 0, 48% 56%, 100% 100%); }
+    .env-bottom { background: #7b3049; clip-path: polygon(0 100%, 50% 48%, 100% 100%); }
+    .flap {
+      position: absolute; top: 20px; left: 0; width: 100%; height: 82px; z-index: 3;
+      background: #a45a6c; clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top; transition: transform .7s ease;
+    }
+    .seal {
+      position: absolute; z-index: 4; left: 50%; top: 82px; transform: translateX(-50%);
+      width: 38px; height: 38px; display: grid; place-items: center; border-radius: 50%;
+      background: var(--gold); color: #4c1a2d; font-family: Georgia, serif; font-size: 1.2rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,.35);
+    }
+    .envelope-wrap.open .flap { transform: rotateX(180deg); }
+    .envelope-wrap.open .seal { opacity: 0; transition: .2s; }
+    .countdown {
+      display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin: 30px 0;
+      direction: ltr;
+    }
+    .time-box {
+      min-width: 90px; padding: 17px 12px; border: 1px solid var(--line);
+      border-radius: 16px; background: rgba(255,255,255,.035); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .time-box strong { display: block; color: var(--gold-light); font-size: 2rem; font-weight: 500; }
+    .time-box span { color: var(--muted); font-size: .78rem; }
+    .celebrate-title { text-shadow: 0 0 35px rgba(216,180,119,.22); }
+    .sparkle { font-size: 2rem; color: var(--gold); margin: 12px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-10px) rotate(8deg); } }
+    .letter-card {
+      text-align: right; padding: clamp(22px, 5vw, 42px); margin: 25px auto;
+      border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018));
+      box-shadow: var(--shadow);
+    }
+    .letter-card p { margin: 0 0 17px; color: #e4d5d0; line-height: 2.15; }
+    .letter-card .english { direction: ltr; text-align: left; color: var(--gold-light); }
+    .letter-card .signature { text-align: center; color: var(--gold-light); font-family: Georgia, serif; direction: ltr; margin: 24px 0 0; }
+    .music-fab {
+      position: fixed; top: 30px; right: 30px; left: auto; z-index: 10;
+      display: flex; align-items: center; gap: 10px; direction: ltr;
+    }
+    .music-fab button {
+      position: relative; width: 44px; height: 44px; border-radius: 50%;
+      border: 1px solid var(--gold); background: rgba(38,19,29,.85);
+      color: var(--gold-light); font-size: 1.25rem; cursor: pointer;
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: beat 1.4s ease-in-out infinite;
+    }
+    .music-fab button::after {
+      content: ""; position: absolute; top: -1px; right: -1px; bottom: -1px; left: -1px; border-radius: 50%;
+      border: 1px solid var(--gold); opacity: 0; animation: ring 1.4s ease-out infinite;
+    }
+    .music-fab button.playing { animation-duration: 2.4s; background: rgba(216,180,119,.18); }
+    .music-fab button.playing::after { animation-duration: 2.4s; }
+    @keyframes beat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    @keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(1.8); opacity: 0; } }
+    /* قبل انتهاء التايمر: الزر ظاهر وهادي ومش شغال، وبعد ما يخلص بينبض */
+    .music-fab.locked button { animation: none; opacity: .4; cursor: not-allowed; }
+    .music-fab.locked button::after { animation: none; opacity: 0; }
+    .music-fab.locked .music-hint { display: none; }
+    .music-hint {
+      color: var(--gold-light); font-size: .78rem; direction: rtl; max-width: 190px;
+      background: rgba(38,19,29,.8); padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--line); transition: opacity .4s;
+    }
+    .music-hint.hide { opacity: 0; pointer-events: none; }
+    .wish-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 35px auto 24px; }
+    .wish-star {
+      min-height: 100px; border: 1px solid var(--line); border-radius: 17px;
+      background: rgba(255,255,255,.035); color: var(--gold); cursor: pointer;
+      font-size: 2rem; transition: .25s;
+    }
+    .wish-star:hover, .wish-star.opened { background: rgba(216,180,119,.13); transform: translateY(-5px); border-color: var(--gold); }
+    .wish-star small { display: block; font-size: .68rem; margin-top: 5px; color: var(--muted); }
+    .reveal-card {
+      min-height: 100px; padding: 22px; border: 1px solid var(--line); border-radius: 18px;
+      background: rgba(255,255,255,.04); display: grid; place-items: center;
+      max-width: 560px; margin: 0 auto 22px;
+    }
+    .gift-box {
+      width: 170px; height: 150px; margin: 60px auto 25px; position: relative;
+      cursor: pointer; transition: transform .3s;
+    }
+    .gift-box:hover { transform: translateY(-5px); }
+    .gift-base {
+      position: absolute; width: 140px; height: 90px; bottom: 0; left: 15px;
+      background: linear-gradient(135deg, #762a45, #4a172c); border: 1px solid var(--gold);
+      border-radius: 0 0 10px 10px; box-shadow: var(--shadow);
+    }
+    .gift-base:before { content: ""; position: absolute; left: 57px; top: 0; width: 24px; height: 100%; background: var(--gold); }
+    .gift-lid {
+      position: absolute; top: 28px; left: 5px; width: 160px; height: 32px;
+      background: #8b3b54; border: 1px solid var(--gold); border-radius: 6px; z-index: 2;
+      transition: transform .7s ease;
+    }
+    .gift-lid:before { content: ""; position: absolute; left: 67px; top: 0; width: 24px; height: 100%; background: var(--gold); }
+    .gift-bow {
+      position: absolute; top: -2px; left: 50%; z-index: 3; color: var(--gold-light);
+      font-size: 2.2rem; line-height: 1; transform: translateX(-50%); transition: transform .7s ease;
+    }
+    .gift-box.open .gift-lid { transform: translateY(-52px) rotate(-8deg); }
+    .gift-box.open .gift-bow { transform: translate(-50%, -52px) rotate(-8deg); }
+    .gift-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 28px 0; animation: screenIn .55s ease both; }
+    .gift-card {
+      position: relative; height: 220px; perspective: 1000px; cursor: pointer;
+      transition: transform .25s; outline: none; -webkit-tap-highlight-color: transparent;
+    }
+    .gift-card:hover { transform: translateY(-4px); }
+    .gift-card:focus-visible .card-front { border-color: var(--gold); }
+    .card-inner {
+      position: relative; width: 100%; height: 100%;
+      transition: transform .8s cubic-bezier(.4,.2,.2,1); -webkit-transform-style: preserve-3d; transform-style: preserve-3d;
+    }
+    .gift-card.flipped .card-inner { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute; top: 0; right: 0; bottom: 0; left: 0; padding: 18px 14px; border-radius: 17px;
+      border: 1px solid var(--line); color: var(--cream);
+      background: linear-gradient(rgba(255,255,255,.035), rgba(255,255,255,.035)), var(--bg);
+      -webkit-backface-visibility: hidden; backface-visibility: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .gift-card:hover .card-front { border-color: var(--gold); }
+    .card-back {
+      transform: rotateY(180deg); border-color: var(--gold);
+      background: linear-gradient(rgba(216,180,119,.13), rgba(216,180,119,.13)), var(--bg);
+    }
+    .card-back p { color: var(--cream); font-size: .9rem; line-height: 1.95; }
+    .gift-reveal-visible { animation: screenIn .4s ease both; }
+    .gift-card .icon { display: block; color: var(--gold); font-size: 1.8rem; margin-bottom: 12px; }
+    .gift-card strong { display: block; color: var(--gold-light); margin-bottom: 8px; }
+    .gift-card span:last-child { color: var(--muted); font-size: .8rem; line-height: 1.7; }
+    .final-card {
+      max-width: 620px; padding: 35px 25px; margin: 24px auto;
+      border: 1px solid var(--line); border-radius: 24px;
+      background: linear-gradient(145deg, rgba(84,29,50,.55), rgba(255,255,255,.025));
+      box-shadow: var(--shadow);
+    }
+    .final-card p { margin: 12px auto; }
+    .final-card h2.final-title { font-size: clamp(1.1rem, 5.4vw, 2.2rem); white-space: nowrap; }
+    #countdownMessage { margin-bottom: 22px; }
+    .final-title { direction: ltr; font-family: Georgia, serif; letter-spacing: 1px; }
+    .confetti {
+      position: fixed; top: -15px; width: 7px; height: 12px; opacity: .9;
+      z-index: 4; pointer-events: none; animation: fall linear forwards;
+    }
+    @keyframes fall { to { transform: translateY(110vh) rotate(720deg); opacity: .2; } }
+    .footer-note { color: #8e777d; font-size: .72rem; margin-top: 35px; }
+    @media (max-width: 560px) {
+      .screen { padding: 78px 16px 32px; }
+      .wish-grid { gap: 7px; }
+      .wish-star { min-height: 78px; font-size: 1.55rem; }
+      .gift-cards { grid-template-columns: 1fr; }
+      .gift-card { height: 150px; }
+      .card-front {
+        display: grid; grid-template-columns: 44px 1fr; column-gap: 12px;
+        align-items: center; text-align: right; padding: 14px 18px;
+      }
+      .card-back { padding: 14px 18px; }
+      .card-back p { font-size: .86rem; line-height: 1.85; }
+      .gift-card .icon { grid-row: 1 / 3; margin: 0; text-align: center; }
+      .gift-card strong { margin-bottom: 2px; }
+      .time-box { min-width: 72px; padding: 13px 8px; }
+      .time-box strong { font-size: 1.55rem; }
+      .letter-card { padding: 22px 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars-bg" id="starsBg"></div>
+  <div class="confetti-layer" id="confettiLayer"></div>
+
+  <div class="music-fab locked" id="musicFab">
+    <button id="musicToggle" aria-label="تشغيل أو إيقاف الموسيقى">♫</button>
+    <span class="music-hint" id="musicStatus">اضغطي لتشغيل الأغنية ❣️</span>
+  </div>
+  <audio id="backgroundMusic" src="./song.mp3" loop preload="auto"></audio>
+  <audio id="countdownSong" src="./newyear.m4a" preload="auto"></audio>
+
+  <main class="app">
+    <!-- 1. Opening -->
+    <section class="screen active" id="opening">
+      <div class="content">
+        <div class="eyebrow">A little new year surprise</div>
+        <h1>بداية<br><span class="gold-text">سنة جديدة</span></h1>
+        <p class="lead">مع بداية سنة جديدة حبيت أسيبلك ذكرى لطيفة تبدأ بيها السنة ❣️❤️</p>
+        <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="افتحي الظرف">
+          <div class="envelope"><div class="env-bottom"></div></div><div class="flap"></div><div class="seal">H</div>
+        </div>
+        <button class="primary-btn" id="openEnvelope">افتحي المفاجأة ♡</button>
+        <p class="small-note">اضغطي على الظرف علشان نبدأ</p>
+      </div>
+    </section>
+
+    <!-- 2. Countdown -->
+    <section class="screen" id="countdownScreen">
+      <div class="content">
+        <div class="eyebrow">A new chapter is waiting❤️</div>
+        <h2 id="countdownTitle">باقي على بداية سنة جديدة</h2>
+        <p class="lead">كل سنة جديدة بتكون فرصة لبدايات أجمل وأيام أهدى❣️</p>
+        <div class="countdown" id="countdownBoxes" aria-live="polite">
+          <div class="time-box"><strong id="days">00</strong><span>يوم</span></div>
+          <div class="time-box"><strong id="hours">00</strong><span>ساعة</span></div>
+          <div class="time-box"><strong id="minutes">00</strong><span>دقيقة</span></div>
+          <div class="time-box"><strong id="seconds">00</strong><span>ثانية</span></div>
+        </div>
+        <p id="countdownMessage" class="small-note">لحظة جميلة على الأبواب ❤️❣️</p>
+      </div>
+    </section>
+
+    <!-- 3. Celebration -->
+    <section class="screen" id="celebration">
+      <div class="content">
+        <div class="sparkle">✧ ✦ ✧</div>
+        <div class="eyebrow">A fresh beginning</div>
+        <h1 class="celebrate-title final-title">Happy New Year, Haneen</h1>
+        <p class="lead">سنة جديدة بدأت وأتمنى تكون بداية لكل حاجة حلوة مستنياكي</p>
+        <div class="sparkle">✧</div>
+        <button class="primary-btn" id="playNewYear" style="margin-bottom:12px">شغّلي الموسيقى ♡</button><br>
+        <button class="primary-btn" id="toLetter">في كلام ليكي ♡</button>
+      </div>
+    </section>
+
+    <!-- 4. Letter -->
+    <section class="screen" id="letter">
+      <div class="content">
+        <div class="eyebrow">A few words from the heart</div>
+        <h2>رسالة ليكي</h2>
+        <div class="letter-card">
+          <p class="english">To Haneen ❤️❣️</p>
+          <p>مع بداية سنة جديدة حبيت يكون ليكي كلام مختلف شوية مش مجرد تهنئة بتتقال في مناسبة لكن كلمات صادقة أتمنى توصلك بنفس الإحساس اللي اتكتبت بيه</p>
+          <p>يمكن مش كل الناس اللي بنقابلها بتكون مجرد أشخاص عابرين في أيامنا في ناس بيكون لوجودها أثر جميل وبتضيف لتفاصيل حياتنا معنى مختلف حتى لو هما مش مدركين قد إيه وجودهم فارق</p>
+          <p>وأنتِ من الناس اللي أتمنى أشوف أيامها كلها خير وفرحة وراحة بال</p>
+          <p>بتمنى من قلبي إن السنة الجديدة تكون أحنّ عليكي من كل اللي فات وإن ربنا يعوض قلبك عن أي لحظة تعب ويبدّل كل قلق جواكي طمأنينة وكل حزن فرحة وكل أمنية جميلة في قلبك بتحقيق يفرّحك</p>
+          <p>يارب متشوفيش في أيامك إلا الخير وتفضلي محتفظة بروحك الجميلة وقلبك الطيب ويكون حواليكي دايمًا ناس صادقة تتمنى ليكي الخير وتقدّر وجودك</p>
+          <p>ولو كان ليا أمنية للسنة دي فهي إنك تكوني بخير فعلًا مش بس في الأيام الحلوة لكن حتى في الأيام اللي بتكون تقيلة عليكي وإنك تلاقي في كل مرحلة من حياتك سبب يطمن قلبك ويخليكي تبتسمي</p>
+          <p>أتمنى ليكي سنة تشبه جمال قلبك مليانة بدايات حلوة ونجاحات تفرّحك وأيام تطمني فيها إن القادم أجمل بإذن الله</p>
+          <p class="signature">Happy New Year Haneen ❣️❤️</p>
+        </div>
+        <button class="primary-btn" id="toWishes">عندي ليكي خمس أمنيات ♡</button>
+      </div>
+    </section>
+
+    <!-- 5. Wishes -->
+    <section class="screen" id="wishes">
+      <div class="content">
+        <div class="eyebrow">Make a wish ❣️</div>
+        <h2>خمس أمنيات من القلب</h2>
+        <p class="lead">اختاري كل نجمة علشان تكتشفي أمنية ليكي❣️</p>
+        <div class="wish-grid">
+          <button class="wish-star" data-wish="0" aria-label="الأمنية الأولى">✦<small>الأولى</small></button>
+          <button class="wish-star" data-wish="1" aria-label="الأمنية الثانية">✦<small>الثانية</small></button>
+          <button class="wish-star" data-wish="2" aria-label="الأمنية الثالثة">✦<small>الثالثة</small></button>
+          <button class="wish-star" data-wish="3" aria-label="الأمنية الرابعة">✦<small>الرابعة</small></button>
+          <button class="wish-star" data-wish="4" aria-label="الأمنية الخامسة">✦<small>الخامسة</small></button>
+        </div>
+        <div class="reveal-card"><p id="wishText">كل نجمة جواها أمنية حلوة مستنياكي ❤️❣️</p></div>
+        <button class="primary-btn" id="toGift" disabled style="opacity:.45;cursor:not-allowed">افتحي هديتك ♡</button>
+      </div>
+    </section>
+
+    <!-- 6. Gift -->
+    <section class="screen" id="gift">
+      <div class="content">
+        <div class="eyebrow">A little something for you❣️</div>
+        <h2>في هدية صغيرة مستنياكي ❣️</h2>
+        <p class="lead">اضغطي على الصندوق وافتحيه❣️</p>
+        <div class="gift-box" id="giftBox" role="button" tabindex="0" aria-label="افتحي صندوق الهدية">
+          <div class="gift-bow">✧</div><div class="gift-lid"></div><div class="gift-base"></div>
+        </div>
+        <p id="giftHint" class="small-note">لسه مقفول ومستنيكي ❤️</p>
+        <div class="gift-cards" id="giftCards" hidden>
+          <div class="gift-card" data-card="0" role="button" tabindex="0" aria-label="كلمة ليكي">
+            <div class="card-inner">
+              <div class="card-face card-front"><span class="icon">♡</span><strong>كلمة ليكي</strong><span>افتحي الكارت واكتشفي كلمته</span></div>
+              <div class="card-face card-back"><p></p></div>
+            </div>
+          </div>
+          <div class="gift-card" data-card="1" role="button" tabindex="0" aria-label="دعوة من القلب">
+            <div class="card-inner">
+              <div class="card-face card-front"><span class="icon">✧</span><strong>دعوة من القلب</strong><span>دعوة صادقة مخصوصة ليكي</span></div>
+              <div class="card-face card-back"><p></p></div>
+            </div>
+          </div>
+          <div class="gift-card" data-card="2" role="button" tabindex="0" aria-label="أمنية للسنة الجديدة">
+            <div class="card-inner">
+              <div class="card-face card-front"><span class="icon">☆</span><strong>أمنية للسنة الجديدة</strong><span>أمنية حلوة لبداية جديدة</span></div>
+              <div class="card-face card-back"><p></p></div>
+            </div>
+          </div>
+        </div>
+        <button class="primary-btn" id="toFinal" hidden>آخر حاجة ليكي ♡</button>
+      </div>
+    </section>
+
+    <!-- 7. Final -->
+    <section class="screen" id="final">
+      <div class="content">
+        <div class="sparkle">✧ ✦ ✧</div>
+        <div class="final-card">
+          <div class="eyebrow">A New Beginning</div>
+          <h2 class="final-title">Happy New Year, Haneen ❣️</h2>
+          <p>سنة جديدة بدأت وأتمنى تكون مليانة لحظات حلوة تليق بقلبك</p>
+          <p>خلي ابتسامتك دايمًا حاضرة وخلي عندك أمل إن أجمل الأيام لسه جاية بإذن الله</p>
+          <p class="final-title gold-text">With warm wishes ❣️❤️</p>
+          <p class="small-note">A little surprise made just for you</p>
+        </div>
+        <button class="primary-btn" id="restart">عيشي الحكاية من جديد ♡</button>
+        <p class="footer-note">Made with care❣️</p>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // إنشاء نجوم خلفية هادئة
+    const starsBg = document.getElementById("starsBg");
+    for (let i = 0; i < 55; i++) {
+      const star = document.createElement("span");
+      star.style.left = Math.random() * 100 + "%";
+      star.style.top = Math.random() * 100 + "%";
+      star.style.animationDelay = Math.random() * 3 + "s";
+      starsBg.appendChild(star);
+    }
+
+    // التنقل بين الشاشات
+    const screens = document.querySelectorAll(".screen");
+    function showScreen(id) {
+      screens.forEach(screen => screen.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // الظرف
+    const envelope = document.getElementById("envelope");
+    const countdownSong = document.getElementById("countdownSong");
+    const testMode = new URLSearchParams(location.search).has("test"); // افتحي الصفحة بـ ?test لتجربة العد (15 ثانية)
+    let countdownSongStarted = false;
+    let envelopeOpened = false;
+    let surpriseStarted = false;
+    let replayMode = false; // بعد اختيار إعادة التجربة نتخطى العد نهائيًا
+    let countdownActive = false;
+    let wakeLock = null;
+
+    // تنسيق الصوتين: لما صوت كل سنة وأنتِ طيبة يشتغل الأغنية الأساسية تقف، وترجع تشتغل لما يخلص أو لما تطلعي من الصفحة
+    let resumeBg = false;
+    function pauseBgForNewYear() {
+      if (musicPlaying) {
+        resumeBg = true;
+        music.pause();
+        musicPlaying = false;
+        musicToggle.textContent = "♫";
+        musicToggle.classList.remove("playing");
+      }
+    }
+    function resumeBgMusic() {
+      if (!resumeBg) return;
+      resumeBg = false;
+      music.play().then(() => {
+        musicPlaying = true;
+        musicToggle.textContent = "Ⅱ";
+        musicToggle.classList.add("playing");
+      }).catch(() => {});
+    }
+    function playNewYear() {
+      if (!countdownSong.paused) return;
+      pauseBgForNewYear();
+      countdownSongStarted = true;
+      countdownSong.currentTime = 0;
+      countdownSong.play().catch(() => resumeBgMusic());
+    }
+    countdownSong.addEventListener("ended", resumeBgMusic);
+    countdownSong.addEventListener("pause", resumeBgMusic);
+    function openEnvelope() {
+      if (envelope.classList.contains("open")) return;
+      // تجهيز الصوت من أول ضغطة علشان المتصفح يسمح بتشغيله لاحقًا
+      countdownSong.muted = true;
+      countdownSong.play().then(() => {
+        countdownSong.pause();
+        countdownSong.currentTime = 0;
+        countdownSong.muted = false;
+      }).catch(() => { countdownSong.muted = false; });
+
+      // وضع الاختبار يعمل في أول تجربة فقط، وليس بعد الضغط على إعادة التجربة
+      if (testMode && !replayMode) targetTime = Date.now() + 15650;
+      envelopeOpened = true;
+      keepAwake();
+      envelope.classList.add("open");
+      setTimeout(() => {
+        // عند إعادة التجربة نبدأ الاحتفال مباشرة بدون عد تنازلي
+        if (replayMode || Date.now() >= targetTime) {
+          countdownActive = false;
+          startSurprise();
+        } else {
+          countdownActive = true;
+          showScreen("countdownScreen");
+          updateCountdown();
+        }
+      }, 650);
+    }
+    document.getElementById("openEnvelope").addEventListener("click", openEnvelope);
+    envelope.addEventListener("click", openEnvelope);
+    envelope.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") openEnvelope();
+    });
+
+    // العد التنازلي لبداية 2027 حسب التوقيت المحلي للجهاز
+    let targetTime = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const countdownMessage = document.getElementById("countdownMessage");
+    const playNewYearBtn = document.getElementById("playNewYear");
+    playNewYearBtn.addEventListener("click", playNewYear);
+    function updateCountdown() {
+      const remaining = Math.max(0, targetTime - Date.now());
+      const day = Math.floor(remaining / (1000 * 60 * 60 * 24));
+      const hour = Math.floor((remaining / (1000 * 60 * 60)) % 24);
+      const minute = Math.floor((remaining / (1000 * 60)) % 60);
+      const second = Math.floor((remaining / 1000) % 60);
+      document.getElementById("days").textContent = String(day).padStart(2, "0");
+      document.getElementById("hours").textContent = String(hour).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minute).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(second).padStart(2, "0");
+
+      // يظل الزر هادئًا أثناء العد، وينبض بعد الموعد أو في وضع إعادة التجربة
+      document.getElementById("musicFab").classList.toggle("locked", remaining > 0 && !replayMode);
+
+      // الانتقال للاحتفال مسموح فقط أثناء العد الأصلي، ويحدث مرة واحدة
+      if (countdownActive && remaining === 0 && envelopeOpened &&
+          document.getElementById("countdownScreen").classList.contains("active")) {
+        countdownActive = false;
+        startSurprise();
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 250);
+
+    // إبقاء الشاشة منوّرة أثناء العد (ايفون وأندرويد) وتحديث الوقت أول ما ترجعي للصفحة
+    async function keepAwake() {
+      try {
+        if ("wakeLock" in navigator && document.visibilityState === "visible") {
+          wakeLock = await navigator.wakeLock.request("screen");
+        }
+      } catch (error) {}
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        if (envelopeOpened && !surpriseStarted) keepAwake();
+        updateCountdown();
+      }
+    });
+
+    // الاحتفال والقصاصات
+    function celebrate() {
+      const layer = document.getElementById("confettiLayer");
+      const colors = ["#d8b477", "#f1d9a9", "#8b3b54", "#f7eee3"];
+      for (let i = 0; i < 75; i++) {
+        const piece = document.createElement("i");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (3 + Math.random() * 3) + "s";
+        piece.style.animationDelay = Math.random() * 1.5 + "s";
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 7000);
+      }
+    }
+    function startSurprise() {
+      if (surpriseStarted) return;
+      surpriseStarted = true;
+      countdownActive = false;
+      document.getElementById("musicFab").classList.remove("locked");
+      countdownSongStarted = true;
+      if (wakeLock) { try { wakeLock.release(); } catch (error) {} wakeLock = null; }
+      showScreen("celebration");
+      celebrate();
+      playNewYear(); // الصوت متجهز من ضغطة الظرف، ولو المتصفح منعه فيه زر تشغيل في الصفحة
+    }
+    document.getElementById("toLetter").addEventListener("click", () => {
+      // الخروج من صفحة Happy New Year يوقف صوت كل سنة، والأغنية الأساسية ترجع لو كانت شغالة
+      countdownSong.pause();
+      countdownSong.currentTime = 0;
+      showScreen("letter");
+    });
+
+    // مشغل الموسيقى - ضعي ملف song.mp3 بجوار index.html
+    const music = document.getElementById("backgroundMusic");
+    const musicToggle = document.getElementById("musicToggle");
+    const musicStatus = document.getElementById("musicStatus");
+    let musicPlaying = false;
+    setTimeout(() => { if (!musicPlaying) musicStatus.classList.add("hide"); }, 7000);
+    musicToggle.addEventListener("click", async () => {
+      if (!replayMode && Date.now() < targetTime) return; // التايمر الأصلي لسه شغال
+      if (!musicPlaying) {
+        if (!countdownSong.paused) return; // صوت كل سنة وأنتِ طيبة شغال
+        try {
+          await music.play();
+          musicPlaying = true;
+          musicToggle.textContent = "Ⅱ";
+          musicToggle.classList.add("playing");
+          musicStatus.classList.add("hide");
+        } catch (error) {
+          musicStatus.textContent = "تعذر تشغيل الأغنية";
+          musicStatus.classList.remove("hide");
+        }
+      } else {
+        music.pause();
+        musicPlaying = false;
+        musicToggle.textContent = "♫";
+        musicToggle.classList.remove("playing");
+      }
+    });
+    document.getElementById("toWishes").addEventListener("click", () => showScreen("wishes"));
+
+    // خمس أمنيات تظهر واحدة في كل مرة
+    const wishes = [
+      "يارب قلبك يفضل مطمئن وتلاقي راحة البال في كل أيامك",
+      "يارب كل أمنية جميلة جواكي تقرب من إنها تتحقق",
+      "يارب تشوفي ثمرة تعبك وتفرحي بكل نجاح تستحقيه",
+      "يارب أيامك تكون مليانة ضحكة صافية ولحظات حلوة",
+      "يارب يرزقك صحبة طيبة وخير واسع وبدايات أجمل"
+    ];
+    const wishButtons = document.querySelectorAll(".wish-star");
+    const wishText = document.getElementById("wishText");
+    const toGift = document.getElementById("toGift");
+    const openedWishes = new Set();
+    wishButtons.forEach(button => {
+      button.addEventListener("click", () => {
+        const index = Number(button.dataset.wish);
+        wishText.textContent = wishes[index];
+        button.classList.add("opened");
+        openedWishes.add(index);
+        if (openedWishes.size === wishes.length) {
+          toGift.disabled = false;
+          toGift.style.opacity = "1";
+          toGift.style.cursor = "pointer";
+        }
+      });
+    });
+    toGift.addEventListener("click", () => {
+      if (openedWishes.size === wishes.length) showScreen("gift");
+    });
+
+    // صندوق الهدية
+    const giftBox = document.getElementById("giftBox");
+    const giftCards = document.getElementById("giftCards");
+    const giftHint = document.getElementById("giftHint");
+    const toFinal = document.getElementById("toFinal");
+    function openGift() {
+      if (giftBox.classList.contains("open")) return;
+      giftBox.classList.add("open");
+      giftHint.textContent = "اختاري كارت من التلاتة واكتشفي اللي جواه ❤️❣️";
+      setTimeout(() => {
+        giftCards.hidden = false;
+        giftCards.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 550);
+    }
+    giftBox.addEventListener("click", openGift);
+    giftBox.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") openGift();
+    });
+
+    const giftMessages = [
+      "وجودك من التفاصيل الجميلة اللي أتمنى تفضل أيامك مليانة بيها",
+      "ربنا يطمّن قلبك ويشرح صدرك ويكتبلك الخير في كل خطوة ويعوّضك عن كل لحظة صعبة بفرحة تنسيكي تعبها",
+      "أتمنى تكون سنة مليانة بدايات حلوة ونجاحات تستاهليها وأيام تضحكي فيها من قلبك"
+    ];
+    const openedCards = new Set();
+    document.querySelectorAll(".gift-card").forEach(card => {
+      const index = Number(card.dataset.card);
+      card.querySelector(".card-back p").textContent = giftMessages[index];
+      const flip = () => {
+        card.classList.toggle("flipped");
+        openedCards.add(index);
+        if (openedCards.size === giftMessages.length) toFinal.hidden = false;
+      };
+      card.addEventListener("click", flip);
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") { event.preventDefault(); flip(); }
+      });
+    });
+    toFinal.addEventListener("click", () => showScreen("final"));
+
+    // إعادة التجربة: نرجع لأول الموقع، لكن من غير تشغيل العد التنازلي مرة تانية
+    document.getElementById("restart").addEventListener("click", () => {
+      replayMode = true;
+      countdownActive = false;
+      envelopeOpened = false;
+      surpriseStarted = false;
+      resumeBg = false;
+
+      music.pause();
+      music.currentTime = 0;
+      countdownSong.pause();
+      countdownSong.currentTime = 0;
+      countdownSong.muted = false;
+      countdownSongStarted = false;
+      musicPlaying = false;
+
+      if (wakeLock) {
+        try { wakeLock.release(); } catch (error) {}
+        wakeLock = null;
+      }
+
+      musicToggle.textContent = "♫";
+      musicToggle.classList.remove("playing");
+      musicStatus.textContent = "اضغطي لتشغيل الأغنية ❣️";
+      musicStatus.classList.remove("hide");
+      document.getElementById("musicFab").classList.remove("locked");
+
+      envelope.classList.remove("open");
+      wishButtons.forEach(button => button.classList.remove("opened"));
+      openedWishes.clear();
+      wishText.textContent = "كل نجمة جواها أمنية حلوة مستنياكي ❤️❣️";
+      toGift.disabled = true;
+      toGift.style.opacity = ".45";
+      toGift.style.cursor = "not-allowed";
+
+      giftBox.classList.remove("open");
+      giftCards.hidden = true;
+      document.querySelectorAll(".gift-card").forEach(card => card.classList.remove("flipped"));
+      openedCards.clear();
+      toFinal.hidden = true;
+      giftHint.textContent = "لسه مقفول ومستنيكي";
+      document.getElementById("confettiLayer").replaceChildren();
+
+      showScreen("opening");
+    });
+  </script>
+</body>
+</html>
